@@ -1,0 +1,17 @@
+# .github/workflows/basictests.yml
+name: basic tests
+on:
+  push:
+    branches: [main, test]     # step 8: start with [main] only, step 9: add test
+jobs:
+  lab9-test-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: chmod +x check-user.sh
+      - name: test 1 expects PASS
+        run: '[ "$(./check-user.sh pearse 30)" = "PASS" ]'
+      - name: test 2 expects FAIL
+        run: '[ "$(./check-user.sh al 30)" = "FAIL" ]'
+      - name: test 3 expects FAIL
+        run: '[ "$(./check-user.sh pearse 9)" = "FAIL" ]'   # was 12: after the change 12 is valid
